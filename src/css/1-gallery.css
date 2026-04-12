@@ -1,0 +1,51 @@
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1160px;
+  gap: 20px;
+}
+
+.gallery-link {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: calc((1160px - 40px) / 3);
+  height: 200px;
+}
+
+.gallery-image {
+  will-change: transform;
+
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 150ms ease;
+  z-index: 1;
+}
+
+.gallery-link:hover .gallery-image,
+.gallery-link:focus .gallery-image {
+  transform: scale(1.02);
+  z-index: 2;
+}
+
+/* SimpleLightbox : корекція деяких стилів */
+.sl-overlay {
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  background-color: #2e2f42cc;
+
+  will-change: opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.sl-wrapper .sl-navigation button,
+.sl-wrapper .sl-close,
+.sl-wrapper .sl-counter {
+  color: #fff;
+}
